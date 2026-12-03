@@ -5,11 +5,255 @@
 //             otherwise it gets handed off when the board plays.
 // board.log:  what got handled. by: 'ai' | 'auto' | 'you' | 'needs'
 // workflows:  group 'clients' (win more clients) or 'ops' (run a tighter operation).
-//             check = where a person stays in control.
+//             check = where a person stays in control. measure = what we track (optional).
+// groups:     optional labels for the two workflow groups, to replace the defaults.
+// record:     optional case studies, written in the founder's own voice.
+// hidden:     true = the page still builds at its URL, but nothing else on the site links to it
+//             (menus, homepage tabs and index, related links, contact form options).
 
 export const industries = [
   {
+    slug: 'construction',
+    icon: 'hardHat',
+    navLabel: 'Construction & contractors',
+    navBlurb: 'Quotes, change orders, owner updates',
+    tabLabel: 'Construction',
+    formIndustry: 'General contracting or construction',
+    title: 'AI workflow automation for construction companies & general contractors',
+    description:
+      'AI for general contractors and construction companies: follows up on every quote, turns site changes into signed change orders, writes owner updates and chases progress billings.',
+    eyebrow: 'For construction companies & general contractors',
+    headline: 'Get paid for the work you do, including the changes.',
+    sub: 'We set up AI for general contractors to follow up on quotes, turn changes agreed on site into priced change orders, write weekly owner updates and chase progress billings. You set every price and approve what goes out.',
+    board: {
+      setting: 'A Thursday at a 12-person general contractor',
+      day: [
+        { text: 'Site walk with the owner at 40 King St', keep: true },
+        { text: 'Follow up on 6 open quotes' },
+        { text: 'Price the kitchen addition', keep: true },
+        { text: 'Write up yesterday’s change on the Lakeview job' },
+        { text: 'Write the owners’ weekly updates' },
+      ],
+      log: [
+        { t: '7:30', text: '6 open quotes followed up; 2 owners replied', by: 'auto' },
+        { t: '7:45', text: 'Change order drafted from yesterday’s site notes', by: 'ai' },
+        { t: '8:10', text: 'Change order priced and sent for signature', by: 'you' },
+        { t: '9:00', text: 'Weekly updates written from daily logs and photos for 4 owners', by: 'ai' },
+        { t: '9:05', text: 'Holdback on the Birch Ave job is 30 days overdue', by: 'needs' },
+      ],
+    },
+    painsHeading: 'The paperwork decides whether the job pays.',
+    pains: [
+      'Quotes go out, nobody follows up, and the owner hires someone else.',
+      'Changes agreed on site turn into unpaid work or an argument over the final invoice.',
+      'Owners call for news between milestones, and each call pulls someone off other work.',
+      'Progress billings and holdbacks sit unpaid because nobody chased them in time.',
+      'Estimates get written at night from notes scribbled on site.',
+      'Insurance-funded repairs stall until the photos, scope and invoices line up.',
+    ],
+    groups: { clients: 'Win more work', ops: 'Get paid for all of it' },
+    workflows: [
+      { group: 'clients', icon: 'phone', title: 'Quote requests answered', body: 'A missed call or web inquiry gets a text back within a minute. AI asks what the job is and where, collects photos and books the site visit.', measure: 'Time to first response, and site visits booked from missed calls.', check: 'You decide which jobs to quote.' },
+      { group: 'clients', icon: 'fileText', title: 'Estimates and quote follow-up', body: 'AI drafts the estimate from your site notes or voice memos, then follows up on every quote until the owner says yes or no.', measure: 'Share of quotes followed up, and win rate.', check: 'You set every price.' },
+      { group: 'clients', icon: 'message', title: 'Weekly owner updates', body: 'Each owner gets a weekly update written from your daily logs and photos, so they stop calling to ask how the job is going.', measure: 'Owner calls asking for status, and hours spent writing updates.', check: 'Sent after a quick read by you or your PM.' },
+      { group: 'ops', icon: 'clipboard', title: 'Change orders signed before work starts', body: 'A change agreed on site becomes a written change order with the scope and price, sent for signature before your crew starts the work.', measure: 'Value of changes done but not billed.', check: 'You price and approve every change order.' },
+      { group: 'ops', icon: 'dollar', title: 'Progress billing and holdback follow-up', body: 'Reminders go out on a set schedule for progress billings and holdback, and anything overdue is escalated to you.', measure: 'Days to get paid, and the balance more than 60 days overdue.', check: 'Formal demands wait for you.' },
+      { group: 'ops', icon: 'camera', title: 'Insurance repair files', body: 'On insurance-funded repairs, crew photos and notes are assembled into a file the adjuster can approve, with a list of what’s still missing.', measure: 'Days from job completion to file submitted, and days until paid.', check: 'You review the file before it goes to the insurer.' },
+    ],
+    beforeAfter: [
+      ['Open quotes', 'Followed up when someone remembers', 'Followed up on schedule until there’s an answer'],
+      ['Changes on site', 'Agreed verbally, argued over at the end', 'Priced and signed before the work starts'],
+      ['Owner updates', 'Phone calls whenever the owner gets nervous', 'A weekly written update from your logs and photos'],
+      ['Progress billings', 'Chased when cash gets tight', 'Reminded on schedule, overdue items flagged to you'],
+    ],
+    tools: ['Procore', 'Buildertrend', 'JobTread', 'CompanyCam', 'QuickBooks', 'DocuSign', 'Google Workspace', 'Microsoft 365 & Copilot', 'Claude'],
+    record: {
+      heading: 'I hired contractors for six years.',
+      cases: [
+        {
+          headline: 'I directed $2 million of renovation and repair work over six years across eight occupied buildings.',
+          situation: 'Older multi-residential buildings that needed steady repairs, system upgrades and unit renovations, all with tenants living in them.',
+          did: 'I hired and managed plumbing, electrical, HVAC and general contractors, plus a four-person labor crew. I scoped the jobs, approved quotes, scheduled the work around tenants, checked the results and paid the invoices.',
+          result: '$2 million of work delivered across eight buildings over six years, and units kept in a condition that supported rents above market.',
+          why: 'I’ve been your client. I know what a building owner wants between milestones: a clear update, change orders priced before work starts and invoices that match the quote. A well-built system can produce all three without adding office hours.',
+        },
+        {
+          headline: 'I managed the repair side of insurance losses up to $400,000.',
+          situation: 'Insurance-funded repairs across a 150-unit portfolio, from routine claims averaging $25,000 to a $400,000 contamination loss.',
+          did: 'I got contractor quotes in front of the adjuster, coordinated the trades, kept tenants informed and matched invoices to what the insurer approved.',
+          result: 'Repairs completed and claims paid, the largest at $400,000.',
+          why: 'Insurance work pays well and pays slowly. The jobs that get paid on time have the cleanest paperwork: photos, scopes, approvals and invoices that line up. Automation handles that kind of paperwork well.',
+        },
+      ],
+    },
+    faq: [
+      { q: 'Does this replace Procore or Buildertrend?', a: 'No. We connect to the software you already use and add what it leaves to your office: following up on quotes, writing owner updates and chasing payments.' },
+      { q: 'Will AI price jobs or change orders?', a: 'No. AI turns your notes into a written estimate or change order. You set every price, and nothing goes to an owner until you approve it.' },
+      { q: 'Where should a contractor start?', a: 'Usually with quote follow-up or change orders. Both bring in money you are already owed or close to winning, and the results are easy to measure.' },
+    ],
+  },
+  {
+    slug: 'restoration',
+    icon: 'siren',
+    navLabel: 'Restoration',
+    navBlurb: 'Emergency intake, claim files, adjusters',
+    tabLabel: 'Restoration',
+    formIndustry: 'Restoration (water, fire or mold)',
+    title: 'AI workflow automation for restoration companies',
+    description:
+      'AI for water, fire and mold restoration companies: answers after-hours calls and pages the on-call tech, builds adjuster-ready claim files, updates property managers and follows up on unpaid claims.',
+    eyebrow: 'For water, fire & mold restoration companies',
+    headline: 'Answer first at 2 a.m. Get paid sooner after.',
+    sub: 'We set up AI for restoration companies to answer every after-hours call, turn crew photos and readings into adjuster-ready claim files, keep property managers and homeowners updated, and follow up with insurers until claims are paid.',
+    board: {
+      setting: 'A Monday at a 3-crew restoration company',
+      day: [
+        { text: 'Walk the flooded basement at 9 Birch Ave', keep: true },
+        { text: 'Call back 5 weekend leads' },
+        { text: 'Meet the adjuster on the Main St loss', keep: true },
+        { text: 'Build the claim file for the Patel job' },
+        { text: 'Chase 4 insurers on unpaid claims' },
+      ],
+      log: [
+        { t: '2:14', text: 'Burst pipe call answered; intake done, on-call tech paged', by: 'ai' },
+        { t: '2:15', text: 'Active leak at an occupied rental: crew dispatch confirmed', by: 'needs' },
+        { t: '7:40', text: 'Patel claim file built from photos and moisture readings; 2 items missing', by: 'ai' },
+        { t: '8:00', text: 'Status updates sent to 3 property managers and 2 homeowners', by: 'auto' },
+        { t: '8:20', text: 'Follow-ups to 4 adjusters reviewed and sent', by: 'you' },
+      ],
+    },
+    painsHeading: 'The first call wins the job. The paperwork gets it paid.',
+    pains: [
+      'A call at 2 a.m. goes to voicemail, and the job goes to whoever answers.',
+      'Insurers take months to pay, and every missing photo or reading adds more time.',
+      'Photos, notes and moisture readings sit on different crew phones until someone builds the file.',
+      'Added scope gets done before it is approved, and some of it never gets paid.',
+      'Homeowners and property managers call for news the office has no time to write.',
+      'Open claims pass 60 days because nobody has time to call the adjuster again.',
+    ],
+    groups: { clients: 'Win more jobs', ops: 'Get paid sooner' },
+    workflows: [
+      { group: 'clients', icon: 'phone', title: 'After-hours intake and emergency triage', body: 'A missed call gets an instant text back. AI asks for the address, the type of loss, the water source, whether it’s still active, the insurance carrier and photos. Emergencies page the on-call tech; everything else is booked and logged in your CRM.', measure: 'Time to first response, share of after-hours calls answered, and jobs booked from missed calls.', check: 'A person confirms every emergency dispatch.' },
+      { group: 'clients', icon: 'message', title: 'Updates that earn referrals', body: 'Daily logs and photos become short updates for the homeowner, the property manager and the adjuster. Property managers refer the companies that keep them informed.', measure: 'Calls asking for status, and jobs referred by property managers.', check: 'Sent after a quick review.' },
+      { group: 'ops', icon: 'camera', title: 'Claim file builder', body: 'Crew photos, notes and moisture readings are assembled into a claim file the adjuster can approve. The file includes daily progress notes and a checklist of what’s still missing.', measure: 'Days from job completion to file submitted, supplements or rejections, and days until paid.', check: 'You review the file before it goes to the insurer.' },
+      { group: 'ops', icon: 'clipboard', title: 'Supplements written up on site', body: 'When the crew finds more damage, their notes and photos become a written supplement, sent for approval before the extra work starts.', measure: 'Value of added scope done but not billed.', check: 'You approve the scope and price.' },
+      { group: 'ops', icon: 'dollar', title: 'Follow-up on unpaid claims', body: 'Insurers and adjusters on open claims get follow-ups on a set schedule, and anything overdue is escalated to you.', measure: 'Days to get paid, and the balance more than 60 days overdue.', check: 'Escalations and disputes go to you.' },
+    ],
+    beforeAfter: [
+      ['After-hours calls', 'Voicemail until morning', 'A text back in a minute; emergencies paged to on-call'],
+      ['Claim files', 'Built by hand from crew phones', 'Assembled as the job runs, with missing items listed'],
+      ['Property manager updates', 'Whenever someone has time to call', 'Written from daily logs and sent after a quick review'],
+      ['Unpaid claims', 'Chased when cash gets tight', 'Followed up on schedule, overdue claims flagged'],
+    ],
+    tools: ['Xactimate', 'DASH', 'Encircle', 'CompanyCam', 'QuickBooks', 'Google Workspace', 'Microsoft 365 & Copilot', 'ChatGPT', 'Claude'],
+    record: {
+      heading: 'I was the property manager who called you.',
+      cases: [
+        {
+          headline: 'I saw a $400,000 contamination claim through on an occupied rental building.',
+          situation: 'A contamination problem at one of the portfolio’s multi-residential buildings, with tenants living there and an insurance claim that grew to $400,000.',
+          did: 'I ran the owner’s side of the claim. I reported the loss, worked with the adjuster, brought in and coordinated the contractors, kept tenants informed and kept the paperwork moving until the claim was paid.',
+          result: 'The largest claim in the portfolio, at $400,000, carried from first report to payment.',
+          why: 'I’ve been the property manager on the other end of your phone. I know what owners and managers want to hear during a loss, and how much an adjuster’s file depends on documentation done on the day. Most of that work is logging and updating, and it can run on a system while your crews do the job.',
+        },
+        {
+          headline: 'I managed six years of insurance claims for a rental portfolio that grew to $45 million, averaging $25,000 a claim.',
+          situation: 'With a portfolio that grew to eight buildings and more than 150 units, losses were a fact of life, and every one needed an insurance claim.',
+          did: 'I handled each claim from first report to payment: photos, documentation, contractor quotes, adjuster calls and tenant notices.',
+          result: 'Claims averaging about $25,000, with the largest at $400,000.',
+          why: 'Property managers send restoration companies a lot of their work. I was one of them, so I know what earns the next referral: a fast response and a claim file the manager never has to chase.',
+        },
+      ],
+    },
+    faq: [
+      { q: 'Will AI talk to adjusters for us?', a: 'AI drafts the follow-ups and assembles the file. You or your office review them before they go out, and calls and negotiations with adjusters stay with you.' },
+      { q: 'Does this replace Xactimate?', a: 'No. Your estimator keeps writing the estimate in Xactimate. We automate the work around it, from the first call to the final payment.' },
+      { q: 'What happens to a real emergency at 2 a.m.?', a: 'The assistant asks the intake questions, rates the urgency and pages your on-call tech straight away. It never tells a caller the job is handled until a person confirms it.' },
+    ],
+  },
+  {
+    slug: 'property-management',
+    icon: 'building',
+    navLabel: 'Property management',
+    navBlurb: 'Maintenance, arrears, owner reports',
+    tabLabel: 'Property mgmt',
+    formIndustry: 'Property management',
+    title: 'AI workflow automation for property management companies',
+    description:
+      'AI for residential property managers: sorts and dispatches maintenance requests, handles after-hours emergencies, follows up on arrears and drafts monthly owner reports.',
+    eyebrow: 'For residential property management companies',
+    headline: 'Repairs dispatched, rent chased, owners informed.',
+    sub: 'We set up AI for property managers to sort and dispatch maintenance requests, catch tenant emergencies after hours, follow up on arrears and draft owner reports. Formal notices and judgment calls stay with your team.',
+    board: {
+      setting: 'A Monday at a 400-unit property manager',
+      day: [
+        { text: 'Lease renewal meeting with the Nguyens', keep: true },
+        { text: 'Sort 23 weekend maintenance requests' },
+        { text: 'Walk the vacant unit at 210 Queen St', keep: true },
+        { text: 'Send arrears reminders' },
+        { text: 'Put together 6 owner reports' },
+      ],
+      log: [
+        { t: '2:40', text: 'Leak reported at 18 Elm: plumber dispatched, tenant updated', by: 'ai' },
+        { t: '7:30', text: '23 requests sorted by trade and urgency; 19 sent to vendors', by: 'ai' },
+        { t: '7:32', text: '4 requests need a judgment call on who pays', by: 'needs' },
+        { t: '8:00', text: 'Reminders sent to 11 tenants with rent overdue', by: 'auto' },
+        { t: '9:15', text: '6 owner reports reviewed and sent', by: 'you' },
+      ],
+    },
+    painsHeading: 'Most of the day goes to routing, chasing and reporting.',
+    pains: [
+      'A burst pipe reported at 2 a.m. waits until someone checks voicemail at 8.',
+      'Requests come in by text, email and the portal, and each one has to be sorted and sent to a vendor.',
+      'Tenants call to ask about repairs the office already dispatched.',
+      'Arrears grow when the first reminder goes out late.',
+      'Monthly owner reports take hours to put together from the same numbers.',
+      'Insurance claims stall while photos, quotes and invoices sit in different inboxes.',
+    ],
+    groups: { clients: 'Keep tenants and owners informed', ops: 'Run a tighter operation' },
+    workflows: [
+      { group: 'clients', icon: 'phone', title: 'After-hours tenant emergencies', body: 'A tenant who calls or texts after hours gets an answer right away. AI asks what’s happening, rates the urgency, pages your on-call contact for emergencies and books the rest for the morning.', measure: 'Time to first response, and after-hours emergencies handled the same night.', check: 'A person confirms every emergency dispatch.' },
+      { group: 'clients', icon: 'message', title: 'Repair updates for tenants', body: 'Tenants hear when a vendor is booked, when they’re on the way and when the work is done, so they stop calling to ask.', measure: 'Tenant calls asking for an update.', check: 'Unhappy replies go to your team.' },
+      { group: 'clients', icon: 'chart', title: 'Monthly owner reports', body: 'Rent, arrears, vacancies and work orders pulled from your systems into a draft report for each owner, ready for a quick review.', measure: 'Hours spent on owner reports.', check: 'Nothing reaches an owner before you sign off.' },
+      { group: 'ops', icon: 'wrench', title: 'Maintenance triage and dispatch', body: 'Each tenant request is sorted by trade and urgency, and the tenant is asked for photos. It goes to the right vendor, and the work order closes with photos and the invoice attached.', measure: 'Time to dispatch, and time to close a work order.', check: 'You set the vendors and the spending limits.' },
+      { group: 'ops', icon: 'dollar', title: 'Arrears follow-up', body: 'Reminders go out on a set schedule, escalate as payments get later, and formal notices are drafted for your review.', measure: 'Arrears balance, accounts more than 60 days overdue, and staff hours on collections.', check: 'Formal notices always wait for a person. The rules vary by state and province.' },
+      { group: 'ops', icon: 'camera', title: 'Insurance claim files', body: 'Photos, contractor quotes and invoices for each loss are collected into one file for the adjuster, with a list of what’s still missing.', measure: 'Days from loss to claim submitted, and days until paid.', check: 'You review the file before it goes to the insurer.' },
+    ],
+    beforeAfter: [
+      ['Maintenance requests', 'Sorted and forwarded by hand', 'Sorted by trade and urgency, sent to the right vendor'],
+      ['After-hours emergencies', 'Found in voicemail in the morning', 'Answered right away; on-call contact paged'],
+      ['Arrears', 'Reminders sent when someone gets to them', 'Sent on schedule, with notices drafted for review'],
+      ['Owner reports', 'Put together by hand each month', 'Drafted from your systems, reviewed in minutes'],
+    ],
+    tools: ['AppFolio', 'Buildium', 'Yardi Breeze', 'Rent Manager', 'QuickBooks', 'Google Workspace', 'Microsoft 365 & Copilot', 'ChatGPT', 'Claude'],
+    record: {
+      heading: 'I’ve done the job your office does.',
+      cases: [
+        {
+          headline: 'I ran a rental portfolio for six years as it grew to 150 units worth $45 million, collecting $3.6 million a year in rent.',
+          situation: 'A multi-residential portfolio that grew over six years to eight buildings and more than 150 units, worth roughly $45 million. Leasing, rent, arrears, superintendents, contractors, insurance, the Landlord and Tenant Board and the city all ran through one office.',
+          did: 'From 2011 to 2017 I ran day-to-day operations for the whole portfolio. I screened and leased units, collected rent and chased arrears, paid the bills, and managed the superintendents and trades. I handled tenant disputes and Board hearings, and I dealt with municipal and provincial agencies when they came calling.',
+          result: 'By 2017, about $3.6 million a year in rent collected. Vacancy and arrears went from about 10% worse than the market average to about 5% better.',
+          why: 'I’ve done by hand the work your office does every day: answering inquiries, chasing rent, dispatching trades and building the paper trail for a hearing. I know which parts need judgment and which parts are just typing. That’s how I decide what to automate.',
+        },
+        {
+          headline: 'I brought rents on a 150-unit portfolio to 4% above market, worth about $135,000 a year.',
+          situation: 'Rents sat at market or below, and vacancy and arrears ran worse than the market average.',
+          did: 'I priced units to market when they turned over, screened applicants more carefully, and addressed arrears early instead of letting balances build. I also kept the buildings in good enough shape that the units earned a premium.',
+          result: 'By 2017, rents were about 4% above market, roughly $135,000 a year in extra revenue across 150 units at an average rent of $2,000. Vacancy and arrears finished about 5% better than the market average.',
+          why: 'Revenue in property management is won through small, timely decisions: following up on a late payment, quickly replying to a good applicant. Those are the steps that slip when the office is busy, and they are the easiest to put on a system.',
+        },
+      ],
+    },
+    faq: [
+      { q: 'Will AI send legal notices to tenants?', a: 'No. AI sends routine reminders and drafts formal notices, but a person reviews and serves every notice. The rules differ by state and province, and we set the workflow up to follow yours.' },
+      { q: 'Does it work with AppFolio, Buildium or Yardi?', a: 'Usually, yes. We connect to the software you already run and use its tenant and work order records, so your team doesn’t learn a new system.' },
+      { q: 'Will tenants know they’re texting an assistant?', a: 'We recommend saying so in the first message. Tenants get a fast answer and updates on their repair, and anything the assistant can’t handle goes to your team.' },
+    ],
+  },
+  {
     slug: 'accounting-firms',
+    hidden: true,
     icon: 'calculator',
     navLabel: 'Accounting & bookkeeping',
     navBlurb: 'Inquiries, documents, reporting',
@@ -130,6 +374,7 @@ export const industries = [
   },
   {
     slug: 'law-firms',
+    hidden: true,
     icon: 'scale',
     navLabel: 'Law firms',
     navBlurb: 'Intake, drafting, time capture',
@@ -192,7 +437,7 @@ export const industries = [
     slug: 'trades-home-services',
     icon: 'wrench',
     navLabel: 'Trades & home services',
-    navBlurb: 'Plumbers, lawn care, contractors',
+    navBlurb: 'Plumbers, HVAC, lawn care',
     tabLabel: 'Trades',
     formIndustry: '', // page covers several trades, so let the visitor choose
     title: 'AI workflow automation for plumbers, lawn care & contractors',
@@ -245,7 +490,7 @@ export const industries = [
     faq: [
       { q: 'Will customers know they’re texting with AI?', a: 'We recommend saying so in the first message. Customers get a quick answer and a booked time, and anything the assistant can’t handle is passed to you.' },
       { q: 'My crew isn’t into technology. Do they need to learn something new?', a: 'Very little. The workflows run in the background, and anything your crew touches works by text message or in the field app they already use.' },
-      { q: 'Do you work with general contractors as well as service trades?', a: 'Yes. For contractors we focus on client progress updates, sub and supplier coordination, change orders and estimating.' },
+      { q: 'Do you work with general contractors as well as service trades?', a: 'Yes. General contractors and construction companies have their own page, covering quote follow-up, change orders, owner updates and progress billing.' },
     ],
   },
   {
@@ -309,3 +554,6 @@ export const industries = [
     ],
   },
 ];
+
+// Industries shown and linked across the site.
+export const visibleIndustries = industries.filter((i) => !i.hidden);

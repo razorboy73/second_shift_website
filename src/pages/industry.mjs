@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc, page, handoverBoard, faqList, contactSection } from '../layout.mjs';
-import { industries } from '../content/industries.mjs';
+import { visibleIndustries } from '../content/industries.mjs';
 import { services } from './home.mjs';
 
 const GROUPS = [
@@ -8,9 +8,43 @@ const GROUPS = [
   ['ops', 'Run a tighter operation'],
 ];
 
+// Case studies from the founder's own work, in first person.
+const CASE_FIELDS = [
+  ['situation', 'The situation'],
+  ['did', 'What I did'],
+  ['result', 'The result'],
+];
+
+function recordSection(record) {
+  return `<section class="section record" aria-labelledby="record-heading">
+  <div class="container record__grid">
+    <div class="record__head">
+      <h2 id="record-heading" class="section-title">${esc(record.heading)}</h2>
+      <p>Before Second Shift Ops, I spent six years running a rental portfolio as it grew to eight buildings and more than 150 units. Here are two jobs from that time.</p>
+      <p class="record__byline">Josh, founder of Second Shift Ops</p>
+    </div>
+    <ul class="record__list">
+${record.cases
+  .map(
+    (c) => `      <li class="case">
+        <h3 class="case__headline">${esc(c.headline)}</h3>
+        <dl class="case__facts">
+${CASE_FIELDS.map(([k, label]) => `          <div><dt>${label}</dt><dd>${esc(c[k])}</dd></div>`).join('\n')}
+        </dl>
+        <p class="case__why"><strong>Why it matters to you.</strong> ${esc(c.why)}</p>
+      </li>`
+  )
+  .join('\n')}
+    </ul>
+  </div>
+</section>
+`;
+}
+
 export function renderIndustry(ind) {
-  const others = industries.filter((i) => i.slug !== ind.slug);
+  const others = visibleIndustries.filter((i) => i.slug !== ind.slug);
   const team = ind.slug === 'law-firms' ? 'firm' : 'team';
+  const groups = GROUPS.map(([g, label]) => [g, ind.groups?.[g] ?? label]).filter(([g]) => ind.workflows.some((w) => w.group === g));
   const body = `
 <section class="hero hero--industry" aria-labelledby="hero-heading">
   <div class="hero__glow" aria-hidden="true"></div>
@@ -39,13 +73,14 @@ ${ind.pains.map((p) => `      <li>${esc(p)}</li>`).join('\n')}
   </div>
 </section>
 
+${ind.record ? recordSection(ind.record) : ''}
 <section class="section workflows" id="workflows" aria-labelledby="wf-heading">
   <div class="container">
     <div class="section-intro">
       <h2 id="wf-heading" class="section-title">Where AI helps, and where you stay in charge.</h2>
       <p>Each workflow runs on the tools you already use. Start with one, and add more once it’s paying off.</p>
     </div>
-${GROUPS.map(
+${groups.map(
   ([g, label]) => `    <div class="wf-group">
       <h3 class="wf-group__title">${label}</h3>
       <ul class="wf-list">
@@ -55,7 +90,8 @@ ${ind.workflows
     (w) => `        <li class="wf">
           <h4>${icon(w.icon, { size: 22 })}${esc(w.title)}</h4>
           <p class="wf__body">${esc(w.body)}</p>
-          <p class="wf__check">${icon('shield', { size: 18 })}<span><span class="sr-only">Human check: </span>${esc(w.check)}</span></p>
+${w.measure ? `          <p class="wf__measure"><span class="wf__measure-label">${icon('gauge', { size: 16 })}What we measure</span>${esc(w.measure)}</p>
+` : ''}          <p class="wf__check">${icon('shield', { size: 18 })}<span><span class="sr-only">Human check: </span>${esc(w.check)}</span></p>
         </li>`
   )
   .join('\n')}

@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { SITE, esc, page, handoverBoard, faqList, contactSection } from '../layout.mjs';
-import { industries } from '../content/industries.mjs';
+import { industries, visibleIndustries } from '../content/industries.mjs';
 
 // Two places AI pays off fastest
 const pillars = [
@@ -31,7 +31,34 @@ const pillars = [
 ];
 
 // Industry index: [group, what's slowing you down, what we put in place]
-const index = [
+const industryIndex = [
+  {
+    name: 'Construction & general contractors', icon: 'hardHat', link: '/solutions/construction/',
+    rows: [
+      ['clients', 'Quotes nobody follows up on', 'Every quote followed up on schedule until there’s an answer'],
+      ['clients', 'Owners calling for news between milestones', 'Weekly updates written from daily logs and photos'],
+      ['ops', 'Change orders agreed verbally', 'Priced and signed before work starts'],
+      ['ops', 'Progress billings and holdbacks paid late', 'Reminders on schedule, with overdue items flagged to you'],
+    ],
+  },
+  {
+    name: 'Restoration companies', icon: 'siren', link: '/solutions/restoration/',
+    rows: [
+      ['clients', 'After-hours calls going to voicemail', 'A text back in a minute, intake questions asked and the on-call tech paged'],
+      ['clients', 'Property managers chasing you for news', 'Updates for the homeowner, property manager and adjuster'],
+      ['ops', 'Claim files built by hand from crew phones', 'Photos, notes and readings assembled into a file the adjuster can approve'],
+      ['ops', 'Insurers paying months late', 'Open claims followed up with adjusters on schedule'],
+    ],
+  },
+  {
+    name: 'Property managers', icon: 'building', link: '/solutions/property-management/',
+    rows: [
+      ['clients', 'Tenants calling for repair updates', 'Tenants updated at each step of the work order'],
+      ['clients', 'Owner reports put together by hand', 'Monthly owner reports drafted for a quick review'],
+      ['ops', 'Requests arriving by text, email and the portal', 'Each request sorted by trade and urgency and sent to the right vendor'],
+      ['ops', 'Arrears caught late', 'Reminders on schedule, with formal notices drafted for your review'],
+    ],
+  },
   {
     name: 'Accountants & accounting firms', icon: 'calculator', link: '/solutions/accounting-firms/',
     rows: [
@@ -95,15 +122,6 @@ const index = [
       ['ops', 'Maintenance plans renewed by memory', 'Renewal reminders and tune-up bookings on schedule'],
     ],
   },
-  {
-    name: 'General contractors', icon: 'hardHat', link: '/solutions/trades-home-services/',
-    rows: [
-      ['clients', 'Bids take nights and weekends', 'AI drafts scopes and bid documents from site notes and plans'],
-      ['clients', 'Clients anxious between milestones', 'Weekly progress updates written from daily logs and photos'],
-      ['ops', 'Schedule changes mean a round of calls', 'Subs and suppliers updated at once'],
-      ['ops', 'Change orders agreed verbally', 'Priced and signed before work starts'],
-    ],
-  },
 ];
 
 export const services = [
@@ -149,6 +167,8 @@ const faqs = [
 ];
 
 export function renderHome() {
+  // Drop index entries that link to a hidden industry page.
+  const index = industryIndex.filter((ind) => !ind.link || visibleIndustries.some((v) => ind.link.includes(v.slug)));
   const tabs = index.map((ind, i) => `        <button type="button" role="tab" id="itab-${i}" aria-controls="ipanel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${icon(ind.icon, { size: 20 })}<span>${esc(ind.name)}</span></button>`).join('\n');
   const panels = index
     .map(
@@ -180,7 +200,7 @@ ${ind.rows.map(([g, p, f]) => `              <tr><td><span class="ledger__group 
         </div>
       </div>
     </div>
-    ${handoverBoard(industries)}
+    ${handoverBoard(visibleIndustries)}
   </div>
 </section>
 

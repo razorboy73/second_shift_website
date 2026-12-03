@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { icon } from './icons.mjs';
-import { industries } from './content/industries.mjs';
+import { industries, visibleIndustries } from './content/industries.mjs';
 
 // Content fingerprint for CSS/JS URLs, so browsers fetch new versions as soon as files change.
 const ROOT = new URL('../', import.meta.url);
@@ -59,7 +59,7 @@ ${footer(contactHref)}
 }
 
 function header(contactHref) {
-  const solutionLinks = industries
+  const solutionLinks = visibleIndustries
     .map((i) => `<li><a href="/solutions/${i.slug}/">${icon(i.icon, { size: 20 })}<span><strong>${esc(i.navLabel)}</strong><small>${esc(i.navBlurb)}</small></span></a></li>`)
     .join('\n');
   return `<header class="site-header" data-header>
@@ -100,7 +100,7 @@ function footer(contactHref) {
     </div>
     <div>
       <h2 class="site-footer__heading">Solutions</h2>
-      <ul>${industries.map((i) => `<li><a href="/solutions/${i.slug}/">${esc(i.navLabel)}</a></li>`).join('')}</ul>
+      <ul>${visibleIndustries.map((i) => `<li><a href="/solutions/${i.slug}/">${esc(i.navLabel)}</a></li>`).join('')}</ul>
     </div>
     <div>
       <h2 class="site-footer__heading">Services</h2>
@@ -198,12 +198,14 @@ ${items
 }
 
 const INDUSTRY_OPTIONS = [
+  'General contracting or construction',
+  'Restoration (water, fire or mold)',
+  'Property management',
   'Accounting or bookkeeping',
   'Real estate',
   'Legal',
   'Plumbing, HVAC or electrical',
   'Lawn care or landscaping',
-  'General contracting or construction',
   'Salon, spa or studio',
   'Manufacturing',
   'Other professional services',
@@ -222,7 +224,9 @@ export function contactSection({ heading = 'Reclaim your time.', intro, industry
   const lead =
     intro ||
     'Tell us where you’d like AI to help: winning clients, running operations, or working out where to start. We’ll reply within one business day to set up a short call.';
-  const opts = (list, selected = '') => list.map((o) => `<option${o === selected ? ' selected' : ''}>${esc(o)}</option>`).join('');
+  // Leave out form options that belong to hidden industries, except on that industry's own page.
+  const hiddenOptions = industries.filter((i) => i.hidden && i.formIndustry).map((i) => i.formIndustry);
+  const opts = (list, selected = '') => list.filter((o) => o === selected || !hiddenOptions.includes(o)).map((o) => `<option${o === selected ? ' selected' : ''}>${esc(o)}</option>`).join('');
   return `<section class="section contact" id="contact" aria-labelledby="contact-heading">
   <div class="container contact__grid">
     <div class="contact__intro">
