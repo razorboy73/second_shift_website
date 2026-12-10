@@ -5,3 +5,6 @@ node_modules/
 temporary screenshots/
 .DS_Store
 Thumbs.db
+
+# Brand kit: junction to ../secondshiftops-brand (versioned there, not here)
+brand_assets/

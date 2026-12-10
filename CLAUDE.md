@@ -39,6 +39,7 @@
 - Mobile-first responsive
 
 ## Brand Assets
+- `brand_assets/` is a junction to `../secondshiftops-brand`, the one central Second Shift Ops brand kit (its own git repo). Edit brand files there, never through this folder, and commit them in that repo. Write the name as "Second Shift Ops". `build.mjs` copies `brand.css` at build time, so rebuild after a brand change.
 - Always check the `brand_assets/` folder before designing. It may contain logos, color guides, style guides, or images.
 - If assets exist there, use them. Do not use placeholders where real assets are available.
 - If a logo is present, use it. If a color palette is defined, use those exact values — do not invent brand colors.
